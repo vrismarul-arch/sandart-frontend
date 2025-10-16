@@ -1,109 +1,121 @@
 import { useState } from "react";
-import { Form, Input, DatePicker, TimePicker, Button, Card } from "antd";
-import toast, { Toaster } from "react-hot-toast"; // ✅ Hot Toast
+import { useNavigate } from "react-router-dom"; // ✅ import navigate
+import { Form, Input, DatePicker, Button, Select, Card } from "antd";
 import { api } from "../api/api";
-import "./FormPage.css"; // Custom styling
+import "./FormPage.css";
+import NotificationCard from "../components/NotificationCard";
 
-export default function FormPage() {
+export default function FormPageMobile({ onSuccess }) {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
+  const [notification, setNotification] = useState(null);
+  const navigate = useNavigate(); // ✅ initialize navigation
 
   const onFinish = async (values) => {
     setLoading(true);
     try {
-      const date = values.date.format("YYYY-MM-DD");
-      const time = values.time.format("hh:mm A");
-      const dateTime = `${date}T${values.time.format("HH:mm")}`;
+      const dateTime = values.date
+        ? `${values.date.format("YYYY-MM-DD")}T00:00:00`
+        : null;
 
       const payload = {
         name: values.name,
         email: values.email,
         phoneNumber: values.phoneNumber,
         dateTime,
+        propertyType: values.propertyType,
+        notes: values.notes || "",
       };
 
       const response = await api.post("/api/entries/add", payload);
-
-      // ✅ Success message
-      toast.success(
-        response.data.message ||
-          "✅ Your form has been submitted. Our team will contact you soon. Thank you!",
-        { duration: 5000 } // stays 5 seconds
-      );
-
       form.resetFields();
+
+      setNotification({
+        status: "success",
+        title: "Booking Successful!",
+        message: response.data.message,
+        buttonText: "Go Home",
+        onClick: () => {
+          setNotification(null);
+          if (onSuccess) onSuccess();
+          navigate("/"); // ✅ redirect to home
+        },
+      });
     } catch (error) {
-      console.error("Error submitting entry:", error);
-      toast.error("❌ Failed to submit entry. Please try again.", {
-        duration: 5000,
+      console.error(error);
+      setNotification({
+        status: "error",
+        title: "Booking Failed",
+        message: "Please try again later.",
+        buttonText: "Retry",
+        onClick: () => setNotification(null),
       });
     } finally {
       setLoading(false);
     }
   };
 
+  if (notification) {
+    return <NotificationCard {...notification} />;
+  }
+
   return (
-    <div className="form-container">
-      <Toaster position="top-right" reverseOrder={false} /> {/* ✅ Toast UI */}
-      <Card className="glass-card" title="Book an Appointment">
-        <Form
-          form={form}
-          layout="vertical"
-          onFinish={onFinish}
-          className="glass-form"
-        >
-          <div className="form-row">
-            <Form.Item
-              label="Name"
-              name="name"
-              rules={[{ required: true, message: "Please enter your name" }]}
-            >
-              <Input placeholder="Enter your name" />
-            </Form.Item>
-
-            <Form.Item
-              label="Email"
-              name="email"
-              rules={[
-                { required: true, message: "Please enter your email" },
-                { type: "email", message: "Please enter a valid email" },
-              ]}
-            >
-              <Input placeholder="Enter your email" />
-            </Form.Item>
-          </div>
-
-          <div className="form-row">
-            <Form.Item
-              label="Phone Number"
-              name="phoneNumber"
-              rules={[
-                { required: true, message: "Please enter your phone number" },
-              ]}
-            >
-              <Input placeholder="Enter your phone number" />
-            </Form.Item>
-
-            <Form.Item
-              label="Date"
-              name="date"
-              rules={[{ required: true, message: "Please select the date" }]}
-            >
-              <DatePicker style={{ width: "100%" }} />
-            </Form.Item>
-          </div>
+    <div className="mobile-form-container">
+      <Card className="glass-card-mobile">
+        <h2 className="form-title-mobile">Plan Your Stay with Zenova</h2>
+        <p>Tell us your preferred dates, and our team will confirm availability</p>
+        <Form form={form} layout="vertical" onFinish={onFinish} className="glass-form-mobile">
+          <Form.Item
+            label="Name"
+            name="name"
+            rules={[{ required: true, message: "Enter your name" }]}
+          >
+            <Input placeholder="Your full name" />
+          </Form.Item>
 
           <Form.Item
-            label="Time"
-            name="time"
-            rules={[{ required: true, message: "Please select the time" }]}
+            label="Email"
+            name="email"
+            rules={[{ type: "email", message: "Enter a valid email" }]}
           >
-            <TimePicker style={{ width: "100%" }} format="h:mm A" use12Hours />
+            <Input placeholder="Your email address" />
+          </Form.Item>
+
+          <Form.Item
+            label="Phone Number"
+            name="phoneNumber"
+            rules={[{ required: true, message: "Enter phone number" }]}
+          >
+            <Input placeholder="10-digit phone number" />
+          </Form.Item>
+
+          <Form.Item
+            label="Date"
+            name="date"
+            rules={[{ required: false, message: "Select a date" }]}
+          >
+            <DatePicker style={{ width: "100%" }} />
+          </Form.Item>
+
+          <Form.Item
+            label="Property Type"
+            name="propertyType"
+            rules={[{ required: true, message: "Select property type" }]}
+          >
+            <Select placeholder="Select BHK">
+              <Select.Option value="2BHK">2 BHK</Select.Option>
+              <Select.Option value="3BHK">3 BHK</Select.Option>
+              <Select.Option value="4BHK">4 BHK</Select.Option>
+            </Select>
+          </Form.Item>
+
+          <Form.Item label="Notes" name="notes">
+            <Input.TextArea rows={3} placeholder="Additional notes (optional)" />
           </Form.Item>
 
           <Form.Item>
-            <Button type="primary" htmlType="submit" block loading={loading}>
-              Submit
+            <Button type="primary" htmlType="submit" block size="large" loading={loading}>
+              Submit Booking
             </Button>
           </Form.Item>
         </Form>

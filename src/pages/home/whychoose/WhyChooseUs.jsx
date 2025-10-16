@@ -1,38 +1,39 @@
+import React, { useEffect } from "react";
 import "./WhyChooseUs.css";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
-export default function WhyChooseUs() {
+const WhyChooseUs = () => {
+  useEffect(() => {
+    AOS.init({ duration: 1000, once: true });
+  }, []);
+
   return (
     <section className="why-choose">
       {/* Left Title */}
-      <div className="why-left">
-        <h2>Why <br /> Choosing Us</h2>
+      <div className="why-left" data-aos="fade-right">
+        <h2>Why Choose Us</h2>
       </div>
 
-      {/* Right Cards */}
+      {/* Right Side Cards */}
       <div className="why-right">
-        <div className="why-card">
-          <h3>Your trusted partner</h3>
-          <p>
-            The advantage of hiring a workspace with us is that it gives you 
-            comfortable service and all-around facilities.
-          </p>
+        <div className="why-card" data-aos="fade-up" data-aos-delay="100">
+          <h3>120+</h3>
+          <p>Courses across multiple art forms to nurture your creativity.</p>
         </div>
 
-        <div className="why-card">
-          <h3>End-to-End Support</h3>
-          <p>
-            From site visits to documentation, loans, and even rental management, we handle everything for you.
-          </p>
+        <div className="why-card" data-aos="fade-up" data-aos-delay="200">
+          <h3>10,000+</h3>
+          <p>Students empowered with skills, confidence, and professional training.</p>
         </div>
 
-        <div className="why-card">
-          <h3>Profitable Investments</h3>
-          <p>
-           Properties that combine lifestyle comfort with assured long-term returns.
-
-          </p>
+        <div className="why-card" data-aos="fade-up" data-aos-delay="300">
+          <h3>20+</h3>
+          <p>Years of experience building a trusted institute for aspiring artists.</p>
         </div>
       </div>
     </section>
   );
-}
+};
+
+export default WhyChooseUs;

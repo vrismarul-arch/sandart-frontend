@@ -30,7 +30,7 @@ const RealEstateSection = () => {
             </div>
 
             {/* Accordion */}
-            <Collapse accordion className="custom-accordion"style={{width: '500px', marginTop: '20px'}}>
+            <Collapse accordion className="custom-accordion">
               <Panel header="About the Property" key="1">
                 <p>
                   A <strong>2BHK investment-ready apartment</strong> in Perungudi,
@@ -90,27 +90,21 @@ const RealEstateSection = () => {
           </div>
 
           {/* Video */}
-        <div className="video-container">
-  <video
-    controls
-    autoPlay
-    loop
-    muted
-    playsInline
-    style={{
-      height: "600px",
-      borderRadius: "12px",
-      objectFit: "contain"
-    }}
-  >
-    <source 
-      src="https://bwglgjteqloufayiaadv.supabase.co/storage/v1/object/public/retrowoods/Perung%20Zen%20zones%20Layout.mp4" 
-      type="video/mp4" 
-    />
-    Your browser does not support the video tag.
-  </video>
-</div>
-
+          <div className="video-container">
+            <video
+              controls
+              autoPlay
+              loop
+              muted
+              playsInline
+            >
+              <source 
+                src="https://bwglgjteqloufayiaadv.supabase.co/storage/v1/object/public/retrowoods/Perung%20Zen%20zones%20Layout.mp4" 
+                type="video/mp4" 
+              />
+              Your browser does not support the video tag.
+            </video>
+          </div>
         </div>
       </section>
 

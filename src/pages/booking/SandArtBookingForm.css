@@ -1,0 +1,71 @@
+.booking-card {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+.booking-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.booking-checkbox-group .ant-checkbox-wrapper {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fafafa;
+  border: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+}
+
+.booking-checkbox-group .ant-checkbox-wrapper:hover {
+  background: #f0f7ff;
+  border-color: #1677ff;
+}
+
+.addon-label {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.addon-price {
+  color: #1677ff;
+  font-weight: 600;
+}
+
+.booking-form .ant-form-item {
+  margin-bottom: 16px;
+}
+
+.booking-review {
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 16px;
+  line-height: 1.6;
+}
+
+.booking-review strong {
+  color: #1677ff;
+}
+
+.booking-success {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.booking-success h3 {
+  font-size: 22px;
+  color: #1677ff;
+}
+
+.booking-success p {
+  font-size: 16px;
+  margin-top: 12px;
+  color: #555;
+}

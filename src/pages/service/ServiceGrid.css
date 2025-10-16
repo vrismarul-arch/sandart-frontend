@@ -1,0 +1,162 @@
+/* Wrapper */
+.service-grid-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+/* Header Section */
+.service-header {
+  position: relative;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.featured-header {
+  position: relative;
+  margin: 3rem 0;
+  text-align: center;
+}
+
+/* Background Text */
+.background-text {
+  font-size: 100px;
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px #000;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 1;
+  opacity: 0.1;
+  transition: transform 0.5s ease;
+}
+
+.background-text:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+/* Foreground Text */
+.foreground-text {
+  position: relative;
+  z-index: 2;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fdaa04;
+  letter-spacing: 1px;
+}
+
+/* Gallery Grid */
+.service-grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 15px;
+}
+
+/* Gallery Card */
+.gallery-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.1);
+  filter: brightness(0.9);
+}
+
+.gallery-card:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  cursor: pointer;
+}
+
+.modal-content {
+  position: relative;
+  width: 90%;
+  max-width: 900px;
+  max-height: 90%;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: default;
+}
+
+.modal-image {margin-top: 76px;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Close Button */
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 2rem;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+
+.modal-close:hover {
+  transform: scale(1.2);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .service-grid-container {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  .background-text {
+    font-size: 60px;
+  }
+
+  .foreground-text {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .service-grid-container {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+
+  .background-text {
+    font-size: 60px;
+  }
+
+  .foreground-text {
+    font-size: 19px;
+  }
+}

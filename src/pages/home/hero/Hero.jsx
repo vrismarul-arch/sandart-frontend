@@ -1,53 +1,43 @@
 import "./Hero.css";
-import herobg from "./hero.png";
-import React, { useState } from "react";
-import { Modal } from "antd";
-import FormPage from "../../FormPage";
+import heroBanner from "./hero.png";
+import React, { useEffect } from "react";
+import { Button } from "antd";
+import { useNavigate } from "react-router-dom";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 export default function Hero() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const navigate = useNavigate();
 
-  const showModal = () => setIsModalOpen(true);
-  const handleCancel = () => setIsModalOpen(false);
+  useEffect(() => {
+    AOS.init({ duration: 1000, once: true });
+  }, []);
 
   return (
     <section className="hero">
-      {/* Left Content */}
-      <div className="hero-content">
-        <p className="hero-subtitle">Welcome to ZenZones</p>
-        <h1 className="hero-title">
-          Own a Fully Furnished 2BHK in Perungudi
-          <br /> Earn Rental Income from Day 1
-        </h1>
-        <p className="hero-text">
-          This 1070 sq.ft, fully furnished 2BHK with a ready PG setup gives you
-          instant monthly cash flow and long-term appreciation.
-        </p>
+      <div className="hero-content-wrapper">
+        {/* Left side: Text */}
+        <div className="hero-text" data-aos="fade-right">
+          <h1 className="hero-title">Dr. K. Latha Maheswari</h1>
+          <p className="hero-subtitle">
+            Visionary entrepreneur & founder of{" "}
+            <strong>VAC Academy of Fine Arts</strong>, empowering generations
+            through creativity and skill.
+          </p>
+          <Button
+            type="primary"
+            size="large"
+            onClick={() => navigate("/booking-form")} // 👈 Navigate to booking form
+          >
+            Booking Shows
+          </Button>
+        </div>
 
-        {/* Button to trigger modal */}
-        <div className="hero-buttons">
-          <button className="btn-primary" onClick={showModal}>
-            Visit NOW!
-          </button>
+        {/* Right side: Image */}
+        <div className="hero-image" data-aos="fade-left">
+          <img src={heroBanner} alt="Hero Banner" />
         </div>
       </div>
-
-      {/* Right Side Image */}
-      <div className="hero-image">
-        <img src={herobg} alt="Modern Property" className="hero-house" />
-      </div>
-
-      {/* Modal Form */}
-      <Modal
-        open={isModalOpen}
-        onCancel={handleCancel}
-        footer={null}
-        closable={true}
-        className="glass-modal"
-        centered
-      >
-        <FormPage />
-      </Modal>
     </section>
   );
 }
